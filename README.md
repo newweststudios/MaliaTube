@@ -1,4 +1,4 @@
-# My Videos
+# MaliaTube
 
 A calm, parent-curated video library for Malia. Parents save videos to an unlisted YouTube playlist; the app shows only those videos, plays one at a time and returns to the library when the video ends. It has no YouTube feed, search, comments or autoplay into the next video.
 
@@ -19,13 +19,13 @@ Video ends  ──► player destroyed ─► back to the library
 - **Caching and quota.** Netlify's CDN shares one response for 60 s across all devices, and each function instance also keeps 55 s in memory. A refresh costs about 2 quota units per 50 videos, against a free daily quota of 10,000. If YouTube fails, the last good list is served. The iPad also keeps the last list so the library appears instantly.
 - **Unplayable videos are hidden:** deleted, private, embedding disabled, age-restricted and upcoming live streams. Playlist order is kept, and the same video saved twice shows once.
 - **The key can't be misused.** The playlist ID comes only from server config, and query parameters are ignored, so nobody can use the API key to read other playlists. The key is sent in a header, never in a URL.
-- **Playback.** It starts only after a tap, with `rel=0`. Double taps are ignored. Active time counts only while the video is actually playing, not while paused or buffering. On `ENDED`, or within 0.3 s of the end as a backup check, the player is destroyed and the library returns. **Back to My Videos**, the browser back gesture and Esc all close it too. Each session triggers a `myvideos:session-end` event with id, title, active seconds and whether it was completed. That event is the hook for viewing history (Stage 3) and Home Assistant (Stage 4).
+- **Playback.** It starts only after a tap, with `rel=0`. Double taps are ignored. Active time counts only while the video is actually playing, not while paused or buffering. On `ENDED`, or within 0.3 s of the end as a backup check, the player is destroyed and the library returns. **Back to MaliaTube**, the browser back gesture and Esc all close it too. Each session triggers a `myvideos:session-end` event with id, title, active seconds and whether it was completed. That event is the hook for viewing history (Stage 3) and Home Assistant (Stage 4).
 
 ## Setup
 
 ### 1. Google Cloud: YouTube Data API key
 
-1. Go to <https://console.cloud.google.com/> and create a project, for example "My Videos".
+1. Go to <https://console.cloud.google.com/> and create a project, for example "MaliaTube".
 2. Open **APIs & Services → Library**, search for **YouTube Data API v3** and click **Enable**.
 3. Open **APIs & Services → Credentials → Create credentials → API key**.
 4. Click the new key, then:

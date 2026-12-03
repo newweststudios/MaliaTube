@@ -59,7 +59,7 @@ def main():
     Handler.fixture, Handler.fail = args.fixture, args.fail
     Handler.extensions_map[".mjs"] = "text/javascript"
     with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as srv:
-        print(f"My Videos dev server: http://localhost:{args.port}  (tests: /tests/)")
+        print(f"MaliaTube dev server: http://localhost:{args.port}  (tests: /tests/)")
         srv.serve_forever()
 
 

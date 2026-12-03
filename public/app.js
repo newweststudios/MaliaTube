@@ -1,4 +1,4 @@
-// My Videos — library + single-video player. No frameworks, no trackers.
+// MaliaTube — library + single-video player. No frameworks, no trackers.
 
 const REFRESH_MS = 60_000;
 const CACHE_KEY = 'myvideos.library.v1';

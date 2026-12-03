@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>My Videos tests</title>
+<style>body{font:15px/1.5 -apple-system,sans-serif;margin:24px}.pass{color:#287a3e}.fail{color:#b3261e}pre{white-space:pre-wrap}</style>
+<h1>My Videos tests</h1>
+<pre id="out">Running…</pre>
+<script type="module">
+  import { tests } from './youtube.test.mjs';
+  const fmt = (v) => JSON.stringify(v);
+  const assert = {
+    equal(a, b, msg) { if (a !== b) throw new Error(`${msg ? msg + ': ' : ''}expected ${fmt(b)}, got ${fmt(a)}`); },
+    deepEqual(a, b, msg) { if (fmt(a) !== fmt(b)) throw new Error(`${msg ? msg + ': ' : ''}expected ${fmt(b)}, got ${fmt(a)}`); },
+    ok(v, msg) { if (!v) throw new Error(msg || 'expected truthy'); },
+  };
+  const lines = [];
+  let failed = 0;
+  for (const [name, fn] of Object.entries(tests)) {
+    try { await fn(assert); lines.push(`<span class="pass">✓ ${name}</span>`); }
+    catch (e) { failed++; lines.push(`<span class="fail">✗ ${name}\n    ${e.message}</span>`); }
+  }
+  lines.push(`\n${Object.keys(tests).length - failed} passed, ${failed} failed`);
+  document.getElementById('out').innerHTML = lines.join('\n');
+  window.testResult = { failed, total: Object.keys(tests).length };
+</script>

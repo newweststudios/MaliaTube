@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111619" media="(prefers-color-scheme: dark)">
+  <title>My Videos</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <div id="library" class="library">
+    <header class="top">
+      <div>
+        <h1>My Videos</h1>
+        <p id="summary" class="summary" aria-live="polite"></p>
+      </div>
+      <button id="refresh" class="icon-button" type="button" aria-label="Refresh videos" title="Refresh">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <main>
+      <ul id="grid" class="grid" aria-label="Videos"></ul>
+
+      <div id="loading" class="state" hidden>
+        <div class="skeletons" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="visually-hidden">Loading videos…</p>
+      </div>
+
+      <div id="empty" class="state empty" hidden>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="48" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M28 25v12l10-6z" fill="currentColor"/></svg>
+        <h2>No videos yet</h2>
+        <p>New videos will show up here when they're added.</p>
+      </div>
+
+      <p id="caught-up" class="caught-up" hidden>You're all caught up!</p>
+    </main>
+  </div>
+
+  <section id="watch" class="watch" hidden aria-label="Video player">
+    <div class="watch-bar">
+      <button id="back" class="back-button" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>My Videos</span>
+      </button>
+      <h2 id="watch-title" class="watch-title"></h2>
+    </div>
+    <div class="stage">
+      <div id="frame" class="frame"></div>
+      <div id="watch-error" class="watch-error" hidden>
+        <p>This video can't be played right now.</p>
+        <button id="error-back" class="pill" type="button">Back to My Videos</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

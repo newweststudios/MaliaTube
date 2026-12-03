@@ -1,0 +1,46 @@
+{
+  "videos": [
+    {
+      "id": "jNQXAC9IVRw",
+      "title": "Me at the zoo",
+      "channel": "jawed",
+      "duration": 19,
+      "thumbnails": [
+        { "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg", "width": 480 },
+        { "url": "https://i.ytimg.com/vi/jNQXAC9IVRw/mqdefault.jpg", "width": 320 }
+      ]
+    },
+    {
+      "id": "aqz-KE-bpKQ",
+      "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+      "channel": "Blender",
+      "duration": 635,
+      "thumbnails": [
+        { "url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg", "width": 480 },
+        { "url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/mqdefault.jpg", "width": 320 }
+      ]
+    },
+    {
+      "id": "M7lc1UVf-VE",
+      "title": "YouTube Developers Live: Embedded Web Player Customization",
+      "channel": "Google for Developers",
+      "duration": 1384,
+      "thumbnails": [
+        { "url": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg", "width": 480 },
+        { "url": "https://i.ytimg.com/vi/M7lc1UVf-VE/mqdefault.jpg", "width": 320 }
+      ]
+    },
+    {
+      "id": "LXb3EKWsInQ",
+      "title": "COSTA RICA IN 4K 60fps HDR (ULTRA HD)",
+      "channel": "Jacob + Katie Schwarz",
+      "duration": 314,
+      "thumbnails": [
+        { "url": "https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg", "width": 480 },
+        { "url": "https://i.ytimg.com/vi/LXb3EKWsInQ/mqdefault.jpg", "width": 320 }
+      ]
+    }
+  ],
+  "unavailableCount": 0,
+  "updatedAt": "2026-12-02T00:00:00.000Z"
+}
